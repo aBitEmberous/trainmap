@@ -53,8 +53,7 @@ export function Layout({ restyle, children }: LayoutProps) {
 				</NavbarGroup>
 			</Navbar>
 			<AccessibilityMenu />
-			{children}
-			<Footer></Footer>
+			<main>{children}</main>
 		</div>
 	);
 }

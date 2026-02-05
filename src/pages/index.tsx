@@ -1,5 +1,7 @@
+import NoSSR from "@/components/noSSR/noSSR";
 import Head from "next/head";
 import { useIntl } from "react-intl";
+import { Map } from "@/components/map";
 
 export default function Home() {
 	const { formatMessage } = useIntl();
@@ -17,7 +19,13 @@ export default function Home() {
 				/>
 				<link rel="icon" href="/favicon.ico" />
 			</Head>
-			<main></main>
+			<Map />
 		</>
 	);
+}
+
+export async function getServerSideProps() {
+	return {
+		props: {},
+	};
 }
