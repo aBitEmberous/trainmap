@@ -1,0 +1,22 @@
+{
+	"navbar": [
+		{
+			"title": "nav.links.home",
+			"href": "/",
+			"children": []
+		}
+	],
+
+	"footer": [
+		{
+			"title": "footer.links.home",
+			"href": "#",
+			"children": [
+				{
+					"title": "footer.links.home",
+					"href": "/"
+				}
+			]
+		}
+	]
+}

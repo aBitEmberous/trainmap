@@ -1,0 +1,38 @@
+{
+	"name": "website-template",
+	"version": "0.1.0",
+	"private": true,
+	"scripts": {
+		"dev": "next dev",
+		"build": "next build",
+		"start": "next start",
+		"push": "npx drizzle-kit push",
+		"force-push": "npx drizzle-kit push --force"
+	},
+	"dependencies": {
+		"@violetweb/ui": "^0.1.6",
+		"boxicons": "^2.1.4",
+		"drizzle-kit": "^0.31.8",
+		"drizzle-orm": "^0.45.1",
+		"next": "16.1.1",
+		"react": "19.2.3",
+		"react-dom": "19.2.3",
+		"react-intl": "^8.0.11",
+		"sass": "^1.97.2"
+	},
+	"devDependencies": {
+		"@libsql/client": "^0.17.0",
+		"@types/node": "^20",
+		"@types/react": "^19",
+		"@types/react-dom": "^19",
+		"typescript": "^5"
+	},
+	"ignoreScripts": [
+		"sharp",
+		"unrs-resolver"
+	],
+	"trustedDependencies": [
+		"sharp",
+		"unrs-resolver"
+	]
+}

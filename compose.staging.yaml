@@ -1,0 +1,20 @@
+services:
+    violettime-staging:
+        image: next-staging
+        build:
+            context: .
+            dockerfile: ./Dockerfile
+            args:
+                - NPM_TOKEN=${NPM_TOKEN}
+        environment:
+            NODE_ENV: production
+        ports:
+            - 60001:3000
+        volumes:
+            - ./data:/data
+        env_file: ".env"
+
+networks:
+    default:
+        name: "server"
+        external: true
