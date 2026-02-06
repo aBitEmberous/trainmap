@@ -7,9 +7,9 @@ import "leaflet/dist/leaflet-src.js";
 
 import { MapContainer, Marker, Popup, TileLayer } from "react-leaflet";
 import { Icon } from "leaflet";
+import { GeoJSON } from "react-leaflet/GeoJSON";
 import useSWR from "swr";
 import { transit_realtime } from "gtfs-realtime-bindings";
-import { useEffect, useState } from "react";
 import { fetcher } from "@/lib/fetcher";
 
 export interface MapProps extends ComponentProps {}
@@ -26,8 +26,17 @@ export function MapInner({ restyle }: MapProps) {
 
 	const mapped = feed?.entity?.map((e) => {
 		if (e.vehicle) {
+			if (
+				e.vehicle.position?.latitude == 0 &&
+				e.vehicle.position.longitude == 0
+			)
+				return;
 			return (
 				<Marker
+					key={e.id}
+					eventHandlers={{
+						click: () => alert("click"),
+					}}
 					position={[
 						e.vehicle?.position?.latitude || 0,
 						e.vehicle?.position?.longitude || 0,
@@ -39,7 +48,9 @@ export function MapInner({ restyle }: MapProps) {
 							iconAnchor: [12, 12],
 						})
 					}
-				></Marker>
+				>
+					<Popup maxWidth={1280}>{e.id}</Popup>
+				</Marker>
 			);
 		}
 
@@ -57,16 +68,6 @@ export function MapInner({ restyle }: MapProps) {
 				attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 				url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
 			/>
-			<Marker
-				position={[51.505, -0.09]}
-				icon={
-					new Icon({
-						iconUrl: "/icons/train.png",
-						iconSize: [24, 24],
-						iconAnchor: [12, 12],
-					})
-				}
-			></Marker>
 			{mapped}
 		</MapContainer>
 	);

@@ -1,0 +1,9 @@
+{
+	"agencies": [
+		{
+			"url": "https://api.mobilitytwin.brussels/sncb/gtfs",
+			"headers": {}
+		}
+	],
+	"sqlitePath": "./data/gtfs.sqlite"
+}
