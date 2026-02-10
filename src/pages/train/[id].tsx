@@ -7,6 +7,7 @@ import { MapLayout } from "@/components/layout/mapLayout/mapLayout";
 import { useMapContext } from "@/contexts/mapContext";
 import { useOnce } from "@/hooks/useOnce";
 import { GetServerSideProps, InferGetServerSidePropsType } from "next";
+import { MapTrainInfo } from "@/components/mapTrainInfo";
 
 export default function TrainId({trip, route}: InferGetServerSidePropsType<typeof getServerSideProps>) {
     const { formatMessage } = useIntl();
@@ -27,10 +28,7 @@ export default function TrainId({trip, route}: InferGetServerSidePropsType<typeo
                 <link rel="icon" href="/favicon.ico" />
             </Head>
 
-            <pre>
-                {JSON.stringify(trip,null,2)}
-                {JSON.stringify(route,null,2)}
-            </pre>
+            <MapTrainInfo trip={trip} route={route}/>
         </>
     );
 }

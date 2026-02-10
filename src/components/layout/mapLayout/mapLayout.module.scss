@@ -4,13 +4,13 @@
 
 .sidebar {
 	position: absolute;
-	top: 2rem;
-	right: 1rem;
+	top: 0rem;
+	right: 0rem;
 	width: 25dvw;
-	bottom: 2rem;
+	bottom: 0rem;
 
     background-color: var(--bg-color);
-	padding: var(--spacing-xl);
+	padding: 2rem;
 
 	z-index: 1000;
 
@@ -24,4 +24,19 @@
 		height: 33dvh;
 		width: unset;
 	}
+	@media screen and (min-width: 1280px) {
+		border-top-right-radius: 0rem;
+		border-bottom-right-radius: 0rem;
+	}
+}
+
+.sidebarContent {
+	overflow-y: auto;
+	position: relative;
+}
+
+.sidebarClose {
+	position: absolute;
+	top: 1rem;
+	right: 1rem;
 }

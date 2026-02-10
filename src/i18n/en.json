@@ -1,4 +1,5 @@
 {
 	"global.sitename": "Whitelabel",
-	"global.email": "whitelabel@demo.nl"
+	"global.email": "whitelabel@demo.nl",
+	"traininfo.to": "to "
 }

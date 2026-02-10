@@ -13,25 +13,35 @@ import { transit_realtime } from "gtfs-realtime-bindings";
 import { fetcher } from "@/lib/fetcher";
 import { TrainMarker } from "../trainMarker/trainMarker";
 
+interface MapApiData {
+	feed: transit_realtime.FeedMessage
+}
+
 export interface MapProps extends ComponentProps {}
 
 export function MapInner({ restyle }: MapProps) {
 	const styles = Restyle(classes, restyle);
-	const { data: feed, isLoading } = useSWR<transit_realtime.FeedMessage>(
-		"/api/test",
+	const { data, isLoading } = useSWR<MapApiData>(
+		"/api/map",
 		fetcher,
 		{
 			refreshInterval: 30000,
 		},
 	);
 
-	const mapped = feed?.entity?.map((e) => {
+	console.log(data)
+	if(!data) return;
+	
+	const mapped = data.feed.entity.map((e) => {
 		if (e.vehicle) {
 			if (
 				e.vehicle.position?.latitude == 0 &&
 				e.vehicle.position.longitude == 0
 			)
-				return;
+				{
+					console.log("no pos")
+					return
+				}
 			return (
 				<TrainMarker e={e}/>
 			);
@@ -40,7 +50,6 @@ export function MapInner({ restyle }: MapProps) {
 		return;
 	});
 
-	if(isLoading) return
 
 	return (
 		<MapContainer
@@ -49,7 +58,6 @@ export function MapInner({ restyle }: MapProps) {
 			center={[50.496484489502656, 4.575533698773026]}
 			zoom={8}
 		>
-			<GeoJSON data={feed?.vehicles}/>
 			<TileLayer
 				attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 				url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"

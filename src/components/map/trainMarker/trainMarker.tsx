@@ -15,7 +15,7 @@ export interface TrainMarkerProps extends ComponentProps {
 export function TrainMarker({restyle, e}:TrainMarkerProps) {
 
     const router = useRouter();
-
+    console.log(e)
     return(
         <Marker
             key={e.id}

@@ -11,6 +11,7 @@ import { LayoutContextProvider } from "@violetweb/ui/components/layoutContext/la
 import { ReactNode } from "react";
 import { MapContextProvider } from "@/contexts/mapContext";
 import { MapLayout } from "@/components/layout/mapLayout/mapLayout";
+import NextProgress from "next-progress";
 
 const messageMap: any = {
 	en: {
@@ -35,6 +36,7 @@ export default function App({ Component, pageProps }: AppProps) {
 					<Layout>
 						<MapLayout>
 							{getLayout(<Component {...pageProps} />)}
+							<NextProgress/>
 						</MapLayout>
 					</Layout>
 				</MapContextProvider>

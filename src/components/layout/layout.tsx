@@ -37,7 +37,7 @@ export function Layout({ restyle, children }: LayoutProps) {
 
 	return (
 		<div className={mainFont}>
-			<Navbar>
+			<Navbar restyle={{container: styles.nav}}>
 				<NavbarInfo imagesrc="/vercel.svg">
 					{formatMessage({ id: "global.sitename" })}
 				</NavbarInfo>
