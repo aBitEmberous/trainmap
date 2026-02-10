@@ -1,7 +1,7 @@
 {
 	"agencies": [
 		{
-			"url": "https://api.mobilitytwin.brussels/sncb/gtfs",
+			"url": "https://sncb-opendata.hafas.de/gtfs/static/d22ad6759ee25bg84ddb6c818g4dc4de_TC",
 			"headers": {}
 		}
 	],

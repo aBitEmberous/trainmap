@@ -24,7 +24,8 @@ async function main() {
 		await readFile(path.join(import.meta.dirname, "gtfs.json"), "utf-8"),
 	);
 
-	config.agencies[0].headers["Authorization"] = "Bearer " + process.env.TOKEN;
+	config.agencies[0].headers["Authorization"] = `Bearer ${process.env.TOKEN}`;
+	console.log(config.agencies);
 
 	await importGtfs(config);
 

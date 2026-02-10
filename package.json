@@ -16,6 +16,7 @@
 		"dotenv": "^17.2.4",
 		"drizzle-kit": "^0.31.8",
 		"drizzle-orm": "^0.45.1",
+		"geojson-to-gtfs": "^0.3.0",
 		"gtfs": "^4.18.3",
 		"gtfs-realtime-bindings": "^1.1.1",
 		"next": "16.1.1",
@@ -29,7 +30,7 @@
 	"devDependencies": {
 		"@libsql/client": "^0.17.0",
 		"@types/leaflet": "^1.9.21",
-		"@types/node": "^20",
+		"@types/node": "^25.2.1",
 		"@types/react": "^19",
 		"@types/react-dom": "^19",
 		"typescript": "^5"

@@ -1,5 +1,6 @@
 import { cache } from "@/lib/cache";
-import GtfsRealtimeBindings from "gtfs-realtime-bindings";
+import { addHours, addMinutes, getUnixTime } from "date-fns";
+import GtfsRealtimeBindings, { transit_realtime } from "gtfs-realtime-bindings";
 import { NextApiRequest, NextApiResponse } from "next";
 
 interface RealtimePositionData {
@@ -40,8 +41,11 @@ export default async function Test(req: NextApiRequest, res: NextApiResponse) {
 		new Uint8Array(buffer),
 	);
 
+	// console.log(Math.floor(getUnixTime(new Date(Date.now()+3600))))
+	console.log(getUnixTime(new Date()))
+
 	const realtimePositionsResponse = await fetch(
-		"https://api.mobilitytwin.brussels/sncb/vehicle-position",
+		`https://api.mobilitytwin.brussels/sncb/vehicle-position?timestamp=${getUnixTime(new Date())}`,
 		{
 			headers: {
 				Authorization: "Bearer " + process.env.TOKEN,
@@ -51,26 +55,44 @@ export default async function Test(req: NextApiRequest, res: NextApiResponse) {
 	const realtimePositionData =
 		(await realtimePositionsResponse.json()) as RealtimePositionData;
 
-	const positionMappedData = data.entity.map((e) => {
-		const rlPos = realtimePositionData.features.find(
-			(f) =>
-				f.properties.trip_id == e.id && f.geometry.coordinates[1] != 0,
-		);
+	console.log(realtimePositionData)
+	// const positionMappedData = data.entity.map((e) => {
+	// 	const rlPos = realtimePositionData.features.find(
+	// 		(f) =>
+	// 			f.properties.trip_id == e.id && f.geometry.coordinates[1] != 0,
+	// 	);
+	// 	return {
+	// 		...e,
+	// 		vehicle: {
+	// 			position: {
+	// 				latitude: rlPos?.geometry.coordinates[1] || 0,
+	// 				longitude: rlPos?.geometry.coordinates[0] || 0,
+	// 			},
+	// 		},
+	// 	};
+	// });
+
+	const positionMappedData = realtimePositionData.features.map((e) => {
 		return {
-			...e,
+			id: e.properties.trip_id,
 			vehicle: {
+				trip: {
+					tripId: e.properties.trip_id,
+				},
 				position: {
-					latitude: rlPos?.geometry.coordinates[1] || 0,
-					longitude: rlPos?.geometry.coordinates[0] || 0,
+					latitude: e.geometry.coordinates[1] || 0,
+					longitude: e.geometry.coordinates[0] || 0,
 				},
 			},
-		};
+		} satisfies transit_realtime.IFeedEntity;
 	});
 
 	data.entity = positionMappedData;
+	//@ts-ignore
+	// data.vehicles = realtimePositionData
 
 	cache.setCachedEntry(data);
 
-	res.status(200).json({ ...data });
+	res.status(200).json({ ...data, });
 	return;
 }
