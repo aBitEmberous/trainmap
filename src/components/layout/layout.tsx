@@ -13,6 +13,7 @@ import { useLayoutContext } from "@violetweb/ui/components/layoutContext/layoutC
 import { LanguageSwitcher } from "@violetweb/ui/components/languageSwitcher/languageSwitcher";
 import { NavbarGroup } from "@violetweb/ui/components/navbar/navbarGroup/navbarGroup";
 import { DesktopOnly } from "@violetweb/ui/components/desktopOnly/desktopOnly";
+import Head from "next/head";
 
 export interface LayoutProps extends ComponentProps {
 	children?: ReactNode;
@@ -37,6 +38,12 @@ export function Layout({ restyle, children }: LayoutProps) {
 
 	return (
 		<div className={mainFont}>
+			<Head>
+				<meta
+									name="viewport"
+									content="width=device-width, initial-scale=1, maximum-scale=1"
+								/>
+			</Head>
 			<Navbar restyle={{container: styles.nav}}>
 				<NavbarInfo imagesrc="/icons/train.png" restyle={{root: styles.navInfo}}>
 					{formatMessage({ id: "global.sitename" })}
