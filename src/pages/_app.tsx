@@ -30,6 +30,13 @@ export default function App({ Component, pageProps }: AppProps) {
 		<IntlProvider
 			locale={locale || "EN"}
 			messages={messageMap[locale || "EN"]}
+			onError={(err) => {
+				if (err.code === "MISSING_TRANSLATION") {
+				console.warn("Missing translation", err.message);
+				return;
+				}
+				throw err;
+			}}
 		>
 			<LayoutContextProvider>
 				<MapContextProvider>

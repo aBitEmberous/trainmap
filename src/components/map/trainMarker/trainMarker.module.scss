@@ -1,12 +1,16 @@
 .icon {
-    display: flex;
-    gap: var(--spacing-s);
-    padding: var(--spacing-m);
-    background-color: black;
-    color: white;
-    border-radius: var(--br);
+    div {
+        display: flex;
+        flex-direction: row;
+        width: fit-content;
+        gap: var(--spacing-s);
+        background-color: rgba(0,0,0,0.5);
+        color: white;
+        border-radius: var(--br);
 
-    justify-content: center;
-    align-items: center;
-    font-weight: bold;
+        justify-content: center;
+        align-items: center;
+        font-weight: bold;
+        min-width: 60px;
+    }
 }

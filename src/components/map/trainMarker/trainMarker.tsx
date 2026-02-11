@@ -21,6 +21,7 @@ const IconMap: {[key:string]: Icon} = {
 
 interface EntityData extends transit_realtime.IFeedEntity {
     route: Route
+    trip_short_name: string
 }
 
 export interface TrainMarkerProps extends ComponentProps {
@@ -63,7 +64,10 @@ export function TrainMarker({restyle, e}:TrainMarkerProps) {
                 // })
                 new DivIcon({
                     className: styles.icon,
-                    html: `<div>${e.route.route_short_name}</div>`
+                    iconAnchor: [30,10],
+                    html: `<div data-trip="${e.id}" data-trip-short="${e.trip_short_name}" data-lat="${e.vehicle?.position?.latitude}" data-long="${e.vehicle?.position?.longitude}">
+                        <span>${e.route.route_short_name} ${e.trip_short_name}</span>
+                    </div>`
                 })
             }
         >

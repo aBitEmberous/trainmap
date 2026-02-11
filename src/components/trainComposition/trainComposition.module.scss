@@ -1,4 +1,4 @@
-.root {
+.composition {
     display: flex;
     overflow-x: auto;
     align-items: flex-end;
@@ -7,6 +7,11 @@
     img {
         width: 10rem;
     }
+}
+
+.credits {
+    color: var(--grey);
+    font-size: var(--text-size-small);
 }
 
 .loading {

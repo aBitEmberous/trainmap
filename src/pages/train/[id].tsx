@@ -75,9 +75,8 @@ export const getServerSideProps = (async (context) => {
 
         const update = tripUpdate?.tripUpdate?.stopTimeUpdate?.find(su => su.stopId == s.stop_id)
         if(update) {
-            console.log(update.departure)
             //@ts-ignore
-            delayTime = update.departure?.delay + s.departure_timestamp;
+            delayTime = (update.departure?.delay || 0) + s.departure_timestamp;
         }
         return {
             ...s,

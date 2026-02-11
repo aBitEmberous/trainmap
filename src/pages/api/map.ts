@@ -58,7 +58,7 @@ export default async function Map(req: NextApiRequest, res: NextApiResponse) {
         })
 
         //TODO: implement better handling for delays..
-        
+
         let prevStop = stops.filter(s => s.departure_timestamp as number < nowInSeconds).pop();
 
         let nextStop = stops.filter(s => s.arrival_timestamp as number > nowInSeconds)[0]
@@ -84,8 +84,8 @@ export default async function Map(req: NextApiRequest, res: NextApiResponse) {
             // route is not in dataset, needs to be custom-made.... (kill me)
             return;
         }
-        // console.log(shapeData)
-        const shapePointsLength = shapeData.geo_shape.geometry.coordinates.length;
+
+        const shapePointsLength = shapeData.geo_shape.geometry.coordinates.length - 1;
         
         const prevDepartureTime = e.tripUpdate.stopTimeUpdate?.find(su => su.stopId == prevStop.stop_id)?.arrival?.time as number || prevStop.departure_timestamp as number;
         const nextArrivalTime = e.tripUpdate.stopTimeUpdate?.find(su => su.stopId == nextStop.stop_id)?.arrival?.time as number || nextStop.arrival_timestamp as number;
@@ -94,7 +94,7 @@ export default async function Map(req: NextApiRequest, res: NextApiResponse) {
         const currentDifference = nextArrivalTime - nowInSeconds;
 
         const multiplier = (difference - currentDifference) / difference;
-        const index = Math.floor(shapePointsLength * multiplier);
+        const index = Math.floor(shapePointsLength * (multiplier > 0 ? multiplier : 1));
 
         return {
             id: e.tripUpdate.trip.tripId,
@@ -112,7 +112,8 @@ export default async function Map(req: NextApiRequest, res: NextApiResponse) {
             },
             route: {
                 ...route
-            }
+            },
+            trip_short_name: trip.trip_short_name
         }
     })
 

@@ -12,6 +12,7 @@ import useSWR from "swr";
 import { transit_realtime } from "gtfs-realtime-bindings";
 import { fetcher } from "@/lib/fetcher";
 import { TrainMarker } from "../trainMarker/trainMarker";
+import { MapSearch } from "@/components/mapSearch";
 
 interface MapApiData {
 	feed: transit_realtime.FeedMessage
@@ -63,6 +64,7 @@ export function MapInner({ restyle }: MapProps) {
 				url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
 			/>
 			{mapped}
+			<MapSearch/>
 		</MapContainer>
 	);
 }

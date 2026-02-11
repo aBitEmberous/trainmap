@@ -28,6 +28,8 @@ export function TrainComposition({restyle, route, trip}:TrainCompositionProps) {
 
     const images:ReactNode[] = [];
 
+    const Credits = <span className={styles.credits}>{formatMessage({id: "traincomposition.credits"})}</span>
+
     if(isLoading) return <div className={styles.loading}><Loading mode="fill"/></div>
     if(!data?.composition.segments.segment) return 
 
@@ -35,6 +37,9 @@ export function TrainComposition({restyle, route, trip}:TrainCompositionProps) {
         if(route.route_short_name == "EC" && ind > 0) {
             return;
         }
+
+        // something is up with the data, return after first;
+        if(ind > 0 ) return;
 
         const mappedUnits = s.composition.units.unit.forEach((u,i) => {
             
@@ -47,9 +52,8 @@ export function TrainComposition({restyle, route, trip}:TrainCompositionProps) {
 
             // try to find it by sub_type..
             //@ts-ignore
-            const bySubtype = composition[u.materialType.parent_type][u.materialType.sub_type];
+            const bySubtype = composition[u.materialType.parent_type][u.materialType.sub_type + u.materialType.orientation];
             if(bySubtype) {
-                console.log("subtype")
                 images.push(<img src={bySubtype}/>)
                 return;
             }
@@ -69,20 +73,23 @@ export function TrainComposition({restyle, route, trip}:TrainCompositionProps) {
                 src = composition[u.materialType.parent_type].back
             }
             if(!src) {
-                console.log(u.materialType.parent_type, "nothing")
+                return;
             }
 
             images.push(<img src={src}/>)
         })
     })
 
-    if(images.length == 0) return <div className={styles.failed}>
-        {formatMessage({id: "traincomposition.failed"})}
+    if(images.length == 0) return <div className={styles.root}>
+        <div className={styles.failed}>
+            {formatMessage({id: "traincomposition.failed"})}
+        </div>
+        {Credits}
     </div>
 
 
     return <div className={styles.root} >
-        {images}
+        <div className={styles.composition}>{images}</div>
+        {Credits}
     </div>
 }
-
