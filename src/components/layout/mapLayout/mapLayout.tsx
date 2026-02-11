@@ -26,8 +26,8 @@ export function MapLayout({ restyle,children }: MapLayoutProps) {
 			<Map />
 			{router.pathname != "/" && 
 			<div className={styles.sidebar}>
+				<Link className={styles.sidebarClose} href={"/"}><Icon name="bx-x"/></Link>
 				<div className={styles.sidebarContent}>
-					<Link className={styles.sidebarClose} href={"/"}><Icon name="bx-x"/></Link>
 					{children}
 				</div>
 			</div>}

@@ -16,6 +16,14 @@
 
 	border-radius: var(--br);
 
+	/* https://smoothshadows.com/#djEsMiw1LDAuMSw0LDQsMCwjMDMwNzEyLCNmM2Y0ZjYsI2ZmZmZmZiwy */
+	box-shadow: 0px 0px 0px rgba(3, 7, 18, 0.10),
+	0px 1px 1px rgba(3, 7, 18, 0.08),
+	0px 1px 1px rgba(3, 7, 18, 0.06),
+	0px 3px 3px rgba(3, 7, 18, 0.04),
+	0px 4px 4px rgba(3, 7, 18, 0.02);
+
+
 	@media screen and (max-width: 1280px) {
 		top: unset;
 		bottom: 0;
@@ -32,11 +40,27 @@
 
 .sidebarContent {
 	overflow-y: auto;
+	height: 100%;
 	position: relative;
 }
 
 .sidebarClose {
 	position: absolute;
-	top: 1rem;
-	right: 1rem;
+	display: block;
+
+	top: 1.5rem;
+	right: 1.5rem;
+
+	height: 1rem;
+	width: 1rem;
+	padding: var(--spacing-m);
+	border-radius: var(--br);
+
+	background-color: var(--theme-color);
+	z-index: 9999;
+
+	i {
+		font-weight: bold!important;
+		color: var(--text-color-invert)!important;
+	}
 }

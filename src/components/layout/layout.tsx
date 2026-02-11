@@ -38,14 +38,11 @@ export function Layout({ restyle, children }: LayoutProps) {
 	return (
 		<div className={mainFont}>
 			<Navbar restyle={{container: styles.nav}}>
-				<NavbarInfo imagesrc="/vercel.svg">
+				<NavbarInfo imagesrc="/icons/train.png" restyle={{root: styles.navInfo}}>
 					{formatMessage({ id: "global.sitename" })}
 				</NavbarInfo>
 				<NavbarGroup>
 					<NavbarMenu>
-						<NavbarItem href="">
-							{formatMessage({ id: "nav.links.placeholder" })}
-						</NavbarItem>
 					</NavbarMenu>
 					<DesktopOnly>
 						<LanguageSwitcher />

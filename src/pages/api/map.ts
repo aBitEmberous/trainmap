@@ -11,9 +11,8 @@ import { closeDb, getRoutes, getStops, getStoptimes, getTrips, openDb } from "gt
 export default async function Map(req: NextApiRequest, res: NextApiResponse) {
     const feed = cache.tryGetCachedEntry()
     if(feed) {
-        return res.status(200).json({ ...feed });
+        return res.status(200).json({ ...feed.feed });
     }
-
 
     const response = await fetch(
         "https://data.gtfs.be/sncb/gtfs/tripUpdates.pb",
@@ -33,9 +32,12 @@ export default async function Map(req: NextApiRequest, res: NextApiResponse) {
         const {tripId} = e.tripUpdate.trip
         if(!tripId) return;
 
-        
         const trip = getTrips({
             trip_id: tripId
+        })[0]
+
+        const route = getRoutes({
+            route_id: trip.route_id
         })[0]
 
         const stopTimes = getStoptimes({
@@ -104,22 +106,26 @@ export default async function Map(req: NextApiRequest, res: NextApiResponse) {
                     tripId: e.tripUpdate.trip.tripId,
                 },
                 position: {
-                    latitude: shapeData.geo_shape.geometry.coordinates[index][1],
-                    longitude: shapeData.geo_shape.geometry.coordinates[index][0]
+                    latitude: shapeData.geo_shape.geometry.coordinates[index][1] || shapeData.geo_shape.geometry.coordinates[shapePointsLength][1] ,
+                    longitude: shapeData.geo_shape.geometry.coordinates[index][0] || shapeData.geo_shape.geometry.coordinates[shapePointsLength][0]
                 }
+            },
+            route: {
+                ...route
             }
         }
     })
 
     closeDb(gtfsDb)
 
-    //@ts-ignore
-    data.entity = mappedData.filter(m => m != null);
+    const responseData = { feed: {
+        entity: mappedData.filter(m => m != undefined)
+    }, }
 
     //@ts-ignore
-    cache.setCachedEntry(data);
+    cache.setCachedEntry(responseData);
 
 
-    res.status(200).json({ feed: data, });
+    res.status(200).json(responseData);
     return;
 }

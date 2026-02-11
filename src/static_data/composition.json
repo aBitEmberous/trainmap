@@ -1,0 +1,50 @@
+{
+    "AM08M": {
+        "front": "/trains/am08/SNCB_AM08_a_L.gif",
+        "middle": "/trains/am08/SNCB_AM08_0_b_L.gif",
+        "firstclass": "/trains/am08/SNCB_AM08_0_b_L.gif",
+        "back": "/trains/am08/SNCB_AM08_0_c_R.gif"
+    },
+    "AM08P": {
+        "front": "/trains/am08/SNCB_AM08_a_L.gif",
+        "middle": "/trains/am08/SNCB_AM08_0_b_L.gif",
+        "firstclass": "/trains/am08/SNCB_AM08_0_b_L.gif",
+        "back": "/trains/am08/SNCB_AM08_0_c_R.gif"
+    },
+    "AM75": {
+        "front": "/trains/am75/SNCB_AM75_RxA_B_L.gif",
+        "middle": "/trains/am75/SNCB_AM75_M2_B_R.gif",
+        "firstclass": "/trains/am75/SNCB_AM75_M1_B_L.gif",
+        "back": "/trains/am75/SNCB_AM75_RxB_B_R.gif"
+    },
+    "AM80M": {
+        "front": "/trains/am80/SNCB_AM80_ABDx_B_L.gif",
+        "middle": "/trains/am80/SNCB_AM80_B_B_R.gif",
+        "firstclass": "/trains/am80/SNCB_AM80_B_B_R.gif",
+        "back": "/trains/am80/SNCB_AM80_Bx_B_R.gif"
+    },
+    "M6": {
+        "front": "/trains/m6/SNCB_M6_BDx_L.gif",
+        "middle": "/trains/m6/SNCB_M6_B_R.gif",
+        "firstclass": "/trains/m6/SNCB_M6_A_R.gif",
+        "back": "/trains/m6/SNCB_M6_BDx_R.gif"
+    },
+    "M7": {
+        "front": "/trains/m7/SNCB_M7_BDx_L.gif",
+        "middle": "/trains/m7/SNCB_M7_B_R.gif",
+        "firstclass": "/trains/m7/SNCB_M7_AB_R.gif",
+        "back": "/trains/m7/SNCB_M7_BDx_R.gif"
+    },
+    "HLE18": {
+        "front": "/trains/hle18/SNCB_HLE18II_R.gif",
+        "middle": "/trains/hle18/SNCB_HLE18II_R.gif",
+        "back": "/trains/hle18/SNCB_HLE18II_R.gif"
+    },
+    "I11": {
+        "front": "/trains/i11/SNCB_I11_B_R.gif",
+        "middle": "/trains/i11/SNCB_I11_B_R.gif",
+        "firstclass": "/trains/i11/SNCB_I11_A_R.gif",
+        "back": "/trains/i11/SNCB_I11_BDx_R.gif"
+    }
+
+}

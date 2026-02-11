@@ -1,5 +1,9 @@
 {
-	"global.sitename": "Whitelabel",
+	"global.sitename": "TrainMap",
 	"global.email": "whitelabel@demo.nl",
-	"traininfo.to": "to "
+
+	"nav.links.home": "Live Map",
+
+	"traininfo.to": "to ",
+	"traincomposition.failed": "Could not retrieve composition data"
 }

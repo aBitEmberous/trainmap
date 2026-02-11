@@ -1,0 +1,38 @@
+.root {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-m);
+}
+
+.stop {
+}
+
+.stopTitle {
+    display: flex;
+    gap: var(--spacing-xl);
+    font-weight: bold;
+
+    >span {
+        &:first-child {
+            width: 2rem;
+
+        }
+        &:nth-child(2) {
+            color: var(--error-color);
+            width: 1rem;
+        }
+        &:last-child {
+            color: var(--theme-color);
+        }
+    }
+}
+
+.stopTitlePast {
+    composes: stopTitle;
+    color: var(--grey);
+    span {
+        &:last-child {
+            color: var(--grey);
+        }
+    }
+}

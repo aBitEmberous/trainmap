@@ -3,23 +3,31 @@ import {useIntl} from 'react-intl'
 
 import {ComponentProps, Restyle} from '@violetweb/ui/lib/restyler';
 import classes from './mapTrainInfo.module.scss'
-import { Route, Trip } from 'gtfs';
+import { Route, StopTime, Trip } from 'gtfs';
+import { TrainComposition } from '../trainComposition';
+import { TrainSchedule } from '../trainSchedule';
 
 export interface MapTrainInfoProps extends ComponentProps {
     trip: Trip;
     route: Route;
+    stops: StopTime[];
 }
 
-export function MapTrainInfo({restyle, trip, route}:MapTrainInfoProps) {
+export function MapTrainInfo({restyle, trip, route,stops}:MapTrainInfoProps) {
 	const styles = Restyle(classes,restyle)
     const {formatMessage} = useIntl();
 	
 
     return <div className={styles.root} >
-        <div className={styles.preTitle}>
-            {route.agency_id}
-        </div> 
-        <h1>{route.route_short_name} {trip.trip_short_name} {formatMessage({id: "traininfo.to"})} {trip.trip_headsign}</h1>
+        <div>
+            <div className={styles.preTitle}>
+                {route.agency_id}
+            </div> 
+            <h1>{route.route_short_name} {trip.trip_short_name} {formatMessage({id: "traininfo.to"})} {trip.trip_headsign}</h1>
+        </div>
+
+        <TrainComposition trip={trip} route={route}/>
+        <TrainSchedule stops={stops}/> 
     </div>
 }
 

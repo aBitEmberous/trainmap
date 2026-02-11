@@ -11,3 +11,11 @@
 	justify-content: space-between;
 	align-items: center;
 }
+
+.navInfo {
+	display: flex;
+	flex-direction: row;
+	gap: var(--spacing-s);
+	align-items: center;
+	justify-content: center;
+}

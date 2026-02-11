@@ -1,0 +1,38 @@
+.root {
+    display: flex;
+    overflow-x: auto;
+    align-items: flex-end;
+    padding-bottom: var(--spacing-xl);
+
+    img {
+        width: 10rem;
+    }
+}
+
+.loading {
+    height: 5rem;
+    animation: loadingAnim 2s infinite;
+    border-radius: var(--br);
+}
+
+.failed {
+    composes: loading;
+    animation: none;
+    background-color: var(--bg-color-second);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+@keyframes loadingAnim {
+	0% {
+		background-color: var(--bg-color-second);
+	}
+	50% {
+		background-color: var(--bg-color-third);
+	}
+	100% {
+		background-color: var(--bg-color-second);
+	}
+}

@@ -8,11 +8,11 @@ import { useMapContext } from "@/contexts/mapContext";
 import { useOnce } from "@/hooks/useOnce";
 import { GetServerSideProps, InferGetServerSidePropsType } from "next";
 import { MapTrainInfo } from "@/components/mapTrainInfo";
+import GtfsRealtimeBindings, { transit_realtime } from "gtfs-realtime-bindings";
 
-export default function TrainId({trip, route}: InferGetServerSidePropsType<typeof getServerSideProps>) {
+export default function TrainId({trip, route, stops}: InferGetServerSidePropsType<typeof getServerSideProps>) {
     const { formatMessage } = useIntl();
-    const {setShowSidebar} = useMapContext();
-    console.log(trip)
+
     return (
         <>
             <Head>
@@ -28,7 +28,7 @@ export default function TrainId({trip, route}: InferGetServerSidePropsType<typeo
                 <link rel="icon" href="/favicon.ico" />
             </Head>
 
-            <MapTrainInfo trip={trip} route={route}/>
+            <MapTrainInfo trip={trip} route={route} stops={stops}/>
         </>
     );
 }
@@ -39,6 +39,15 @@ export const getServerSideProps = (async (context) => {
         notFound: true
     }
 
+    const response = await fetch(
+        "https://data.gtfs.be/sncb/gtfs/tripUpdates.pb",
+    );
+    const buffer = await response.arrayBuffer();
+    let data = GtfsRealtimeBindings.transit_realtime.FeedMessage.decode(
+        new Uint8Array(buffer),
+    );
+
+    const tripUpdate = data.entity.find(e => e.tripUpdate?.trip.tripId == context?.params?.id);
 
     const config = await import("@/gtfs.json");
     const gtfsLib = await import("gtfs");
@@ -51,12 +60,40 @@ export const getServerSideProps = (async (context) => {
     const routes = gtfsLib.getRoutes({
         route_id: trips[0].route_id
     })
+
+    const stops = gtfsLib.getStoptimes({
+        trip_id: context.params.id
+    })
+
+    const mappedStops = stops.map((s, ind) => {
+        if(s.arrival_timestamp == s.departure_timestamp && ind != 0 && ind != (stops.length-1)) return;
+
+        const stop = gtfsLib.getStops({
+            stop_id: s.stop_id
+        })[0]
+
+        let delayTime:number|undefined = undefined;
+
+        const update = tripUpdate?.tripUpdate?.stopTimeUpdate?.find(su => su.stopId == s.stop_id)
+        if(update) {
+            console.log(update.departure)
+            //@ts-ignore
+            delayTime = update.departure?.delay + s.departure_timestamp;
+        }
+        return {
+            ...s,
+            stop_headsign: stop.stop_name,
+            departure_timestamp_delay: delayTime || s.departure_timestamp
+        }
+    })
+
     gtfsLib.closeDb(db);
 
     return {
         props: {
             trip: trips[0],
-            route: routes[0]
+            route: routes[0],
+            stops: mappedStops.filter(s => s != null)
         }
     }
 }) satisfies GetServerSideProps<{}>
