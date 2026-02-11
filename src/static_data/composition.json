@@ -33,18 +33,30 @@
         "front": "/trains/m7/SNCB_M7_BDx_L.gif",
         "middle": "/trains/m7/SNCB_M7_B_R.gif",
         "firstclass": "/trains/m7/SNCB_M7_AB_R.gif",
-        "back": "/trains/m7/SNCB_M7_BDx_R.gif"
+        "back": "/trains/m7/SNCB_M7_BDx_R.gif",
+
+        "BDXH": "/trains/m7/SNCB_M7_BDx_L.gif",
+        "ABUH": "/trains/m7/SNCB_M7_B_R.gif",
+        "BUH": "/trains/m7/SNCB_M7_B_R.gif"
     },
     "HLE18": {
         "front": "/trains/hle18/SNCB_HLE18II_R.gif",
         "middle": "/trains/hle18/SNCB_HLE18II_R.gif",
         "back": "/trains/hle18/SNCB_HLE18II_R.gif"
     },
+    "HLE28": {
+        "front": "/trains/hle28/SNCB_HLE28Traxx_CBR_R.gif",
+        "back": "/trains/hle28/SNCB_HLE28Traxx_CBR_R.gif"
+    },
     "I11": {
         "front": "/trains/i11/SNCB_I11_B_R.gif",
         "middle": "/trains/i11/SNCB_I11_B_R.gif",
         "firstclass": "/trains/i11/SNCB_I11_A_R.gif",
-        "back": "/trains/i11/SNCB_I11_BDx_R.gif"
+        "back": "/trains/i11/SNCB_I11_BDx_R.gif",
+
+        "BDXH": "/trains/i11/SNCB_I11_BDx_R.gif",
+        "AUH": "/trains/i11/SNCB_I11_A_R.gif",
+        "BVUH": "/trains/i11/SNCB_I11_B_R.gif"
     }
 
 }

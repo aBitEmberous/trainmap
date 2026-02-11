@@ -64,7 +64,6 @@ export const getServerSideProps = (async (context) => {
     const stops = gtfsLib.getStoptimes({
         trip_id: context.params.id
     })
-
     const mappedStops = stops.map((s, ind) => {
         if(s.arrival_timestamp == s.departure_timestamp && ind != 0 && ind != (stops.length-1)) return;
 

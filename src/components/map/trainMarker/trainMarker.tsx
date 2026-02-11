@@ -4,10 +4,11 @@
 import {ComponentProps, Restyle} from '@violetweb/ui/lib/restyler';
 import { Route } from 'gtfs';
 import { transit_realtime } from 'gtfs-realtime-bindings';
-import { Icon } from 'leaflet';
+import { DivIcon, Icon } from 'leaflet';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
-import { Marker } from 'react-leaflet';
+import { Marker, useMap } from 'react-leaflet';
+import classes from './trainMarker.module.scss'
 
 const IconMap: {[key:string]: Icon} = {
     "IC":   new Icon({
@@ -27,32 +28,46 @@ export interface TrainMarkerProps extends ComponentProps {
 }
 
 export function TrainMarker({restyle, e}:TrainMarkerProps) {
+    const styles = Restyle(classes,restyle)
+
     const [isActive, setIsActive] = useState(false)
+    const map = useMap();
 
     const router = useRouter();
 
     useEffect(() => {
         setIsActive(router.asPath.includes(e.id as string))
-    }, [router.pathname])
+    }, [router.asPath])
 
     return(
         <Marker
             key={e.id}
             eventHandlers={{
-                click: () => router.push("/train/"+e.id),
+                click: () => {
+                    map.setView([                
+                        e.vehicle?.position?.latitude || 0,
+                        e.vehicle?.position?.longitude || 0,]
+                    )
+                    router.push("/train/"+e.id)
+                },
             }}
             position={[
                 e.vehicle?.position?.latitude || 0,
                 e.vehicle?.position?.longitude || 0,
             ]}
             icon={
-                new Icon({
-                    iconUrl: "/icons/train.png",
-                    iconSize:  isActive ? [48,48] : [24, 24],
-                    iconAnchor: isActive ? [24,24] : [12, 12],
+                // new Icon({
+                //     iconUrl: "/icons/train.png",
+                //     iconSize:  isActive ? [48,48] : [24, 24],
+                //     iconAnchor: isActive ? [24,24] : [12, 12],
+                // })
+                new DivIcon({
+                    className: styles.icon,
+                    html: `<div>${e.route.route_short_name}</div>`
                 })
             }
         >
+
         </Marker>
     )
 }

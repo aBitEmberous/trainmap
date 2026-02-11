@@ -1,0 +1,12 @@
+.icon {
+    display: flex;
+    gap: var(--spacing-s);
+    padding: var(--spacing-m);
+    background-color: black;
+    color: white;
+    border-radius: var(--br);
+
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}

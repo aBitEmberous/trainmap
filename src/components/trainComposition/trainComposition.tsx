@@ -31,7 +31,11 @@ export function TrainComposition({restyle, route, trip}:TrainCompositionProps) {
     if(isLoading) return <div className={styles.loading}><Loading mode="fill"/></div>
     if(!data?.composition.segments.segment) return 
 
-    const mapped = data.composition.segments.segment.forEach(s => {
+    const mapped = data.composition.segments.segment.forEach((s,ind) => {
+        if(route.route_short_name == "EC" && ind > 0) {
+            return;
+        }
+
         const mappedUnits = s.composition.units.unit.forEach((u,i) => {
             
             //@ts-ignore
@@ -40,6 +44,16 @@ export function TrainComposition({restyle, route, trip}:TrainCompositionProps) {
 
             //@ts-ignore
             let src = composition[u.materialType.parent_type].middle
+
+            // try to find it by sub_type..
+            //@ts-ignore
+            const bySubtype = composition[u.materialType.parent_type][u.materialType.sub_type];
+            if(bySubtype) {
+                console.log("subtype")
+                images.push(<img src={bySubtype}/>)
+                return;
+            }
+
             if(u.seatsFirstClass != "0") {
                 //@ts-ignore
                 src = composition[u.materialType.parent_type].firstclass
@@ -48,7 +62,9 @@ export function TrainComposition({restyle, route, trip}:TrainCompositionProps) {
                 //@ts-ignore
                 src = composition[u.materialType.parent_type].front
             }
-            if(i == s.composition.units.unit.length-1) {
+
+            // EC needs some extra tinkering..
+            if(i == s.composition.units.unit.length-1 || (route.route_short_name == "EC" && i==6)) {
                 //@ts-ignore
                 src = composition[u.materialType.parent_type].back
             }
