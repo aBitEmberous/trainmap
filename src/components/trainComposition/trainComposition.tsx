@@ -56,7 +56,7 @@ export function TrainComposition({
 		// something is up with the data, return after first;
 		if (ind > 0) return;
 
-		const mappedUnits = s.composition.units.unit.forEach((u, i) => {
+		s.composition.units.unit.forEach((u, i) => {
 			//@ts-ignore
 			const test = composition[u.materialType.parent_type];
 			if (!test) return;
