@@ -4,6 +4,9 @@ import type { AppProps } from "next/app";
 import EN from "@/i18n/en.json";
 import EEN from "@violetweb/ui/i18n/en.json";
 
+import NNL from "@violetweb/ui/i18n/nl.json";
+import NL from "@/i18n/nl.json";
+
 import { useRouter } from "next/router";
 import { IntlProvider } from "react-intl";
 import { Layout } from "@/components/layout/layout";
@@ -17,6 +20,10 @@ const messageMap: any = {
 	en: {
 		...EN,
 		...EEN,
+	},
+	nl: {
+		...NNL,
+		...NL,
 	},
 };
 
@@ -32,8 +39,8 @@ export default function App({ Component, pageProps }: AppProps) {
 			messages={messageMap[locale || "EN"]}
 			onError={(err) => {
 				if (err.code === "MISSING_TRANSLATION") {
-				console.warn("Missing translation", err.message);
-				return;
+					console.warn("Missing translation", err.message);
+					return;
 				}
 				throw err;
 			}}
@@ -43,7 +50,7 @@ export default function App({ Component, pageProps }: AppProps) {
 					<Layout>
 						<MapLayout>
 							{getLayout(<Component {...pageProps} />)}
-							<NextProgress/>
+							<NextProgress />
 						</MapLayout>
 					</Layout>
 				</MapContextProvider>

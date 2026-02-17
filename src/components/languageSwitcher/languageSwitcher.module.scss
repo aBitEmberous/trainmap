@@ -1,0 +1,42 @@
+.root {
+	position: relative;
+	button {
+		display: block;
+		background-color: unset;
+		padding: 0px;
+
+		display: flex;
+		justify-content: center;
+		width: 100%;
+
+		@media screen and (max-width: 720px) {
+			font-size: 1.25rem;
+		}
+	}
+	> button {
+		width: 3rem;
+
+		@media screen and (max-width: 720px) {
+			width: 5rem;
+		}
+	}
+}
+
+.menu {
+	position: absolute;
+	top: 2rem;
+	left: -1rem;
+	width: 3rem;
+
+	padding: var(--spacing-m);
+	background-color: var(--theme-color-2);
+	border-radius: var(--br);
+
+	display: flex;
+	flex-direction: column;
+	gap: var(--spacing-xl);
+
+	@media screen and (max-width: 720px) {
+		width: 5rem;
+	}
+}

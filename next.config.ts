@@ -4,7 +4,7 @@ const nextConfig: NextConfig = {
 	/* config options here */
 	reactStrictMode: true,
 	i18n: {
-		locales: ["en"],
+		locales: ["en", "nl"],
 		defaultLocale: "en",
 	},
 	sassOptions: {
